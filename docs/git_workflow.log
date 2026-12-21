@@ -221,3 +221,99 @@ $ git push origin main
 To https://github.com/ignim-H/codyssey-budget-app.git
    65b5317..01488e7  main -> main
 
+
+# ---- 사전평가 보완 (2026-12-21 15:06) ----
+$ git checkout main
+Already on 'main'
+Your branch is up to date with 'origin/main'.
+
+$ git pull --ff-only origin main
+From https://github.com/ignim-H/codyssey-budget-app
+ * branch            main       -> FETCH_HEAD
+Already up to date.
+
+$ git checkout -b feature/validation-decorator
+Switched to a new branch 'feature/validation-decorator'
+
+$ git add -A
+warning: in the working copy of 'budget_app/commands/backup_cmd.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'budget_app/commands/budget_cmd.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'budget_app/commands/category_cmd.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'budget_app/commands/delete_cmd.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'budget_app/commands/io_cmd.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'budget_app/commands/list_cmd.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'budget_app/commands/recurring_cmd.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'budget_app/commands/search_cmd.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'budget_app/commands/summary_cmd.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'budget_app/commands/update_cmd.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'budget_app/decorators.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'budget_app/validators.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'tests/test_cli.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'tests/test_decorators.py', LF will be replaced by CRLF the next time Git touches it
+
+$ git commit -m "Refactor: 입력 검증을 공통 데코레이터 @validate_options 로 분리 (옵션 받는 명령 12개 적용, 파일 열기 전 검사) + 테스트"
+[feature/validation-decorator 9e4df48] Refactor: 입력 검증을 공통 데코레이터 @validate_options 로 분리 (옵션 받는 명령 12개 적용, 파일 열기 전 검사) + 테스트
+ 14 files changed, 153 insertions(+), 41 deletions(-)
+
+$ git add -A
+warning: in the working copy of 'budget_app/commands/backup_cmd.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'budget_app/commands/budget_cmd.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'budget_app/commands/category_cmd.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'budget_app/commands/delete_cmd.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'budget_app/commands/io_cmd.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'budget_app/commands/list_cmd.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'budget_app/commands/recurring_cmd.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'budget_app/commands/search_cmd.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'budget_app/commands/summary_cmd.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'budget_app/commands/update_cmd.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'budget_app/csv_io.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'budget_app/decorators.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'budget_app/validators.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'tests/test_cli.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'tests/test_csv_io.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'tests/test_decorators.py', LF will be replaced by CRLF the next time Git touches it
+
+$ git commit -m "Feat: import --strict (틀린 줄이 하나라도 있으면 아무것도 저장하지 않음) + 테스트"
+[feature/validation-decorator e769d8f] Feat: import --strict (틀린 줄이 하나라도 있으면 아무것도 저장하지 않음) + 테스트
+ 3 files changed, 33 insertions(+), 6 deletions(-)
+
+$ git push -u origin feature/validation-decorator
+remote: 
+remote: Create a pull request for 'feature/validation-decorator' on GitHub by visiting:        
+remote:      https://github.com/ignim-H/codyssey-budget-app/pull/new/feature/validation-decorator        
+remote: 
+To https://github.com/ignim-H/codyssey-budget-app.git
+ * [new branch]      feature/validation-decorator -> feature/validation-decorator
+branch 'feature/validation-decorator' set up to track 'origin/feature/validation-decorator'.
+
+$ git checkout main
+Switched to branch 'main'
+Your branch is up to date with 'origin/main'.
+
+$ git merge --no-ff feature/validation-decorator -m "Merge: feature/validation-decorator 브랜치 병합 (검증 공통 데코레이터·import --strict)"
+Merge made by the 'ort' strategy.
+ budget_app/commands/backup_cmd.py    |  2 +-
+ budget_app/commands/budget_cmd.py    | 10 ++++++---
+ budget_app/commands/category_cmd.py  |  8 +++++---
+ budget_app/commands/delete_cmd.py    |  4 +++-
+ budget_app/commands/io_cmd.py        | 19 ++++++++++++-----
+ budget_app/commands/list_cmd.py      |  7 ++++---
+ budget_app/commands/recurring_cmd.py |  4 +++-
+ budget_app/commands/search_cmd.py    | 26 +++++++++++++----------
+ budget_app/commands/summary_cmd.py   |  9 ++++----
+ budget_app/commands/update_cmd.py    | 18 +++++++---------
+ budget_app/csv_io.py                 | 14 +++++++++++--
+ budget_app/decorators.py             | 40 +++++++++++++++++++++++++++++++++++-
+ budget_app/validators.py             | 11 ++++++++++
+ tests/test_cli.py                    | 19 +++++++++++++++++
+ tests/test_csv_io.py                 | 10 +++++++++
+ tests/test_decorators.py             | 32 ++++++++++++++++++++++++++++-
+ 16 files changed, 186 insertions(+), 47 deletions(-)
+
+$ git add README.md scripts/demo.py
+warning: in the working copy of 'scripts/demo.py', LF will be replaced by CRLF the next time Git touches it
+
+$ git commit -m "Docs: README 보강 - JSONL vs CSV 비교, 검증 공통 장치(3겹), 깨진 줄 처리 전략 비교, 원자적 교체 실패 흐름, 카테고리 삭제 무결성 절차, 대표 클래스 짝, 10만 건 이상 대비 색인 아이디어"
+[main b68a46e] Docs: README 보강 - JSONL vs CSV 비교, 검증 공통 장치(3겹), 깨진 줄 처리 전략 비교, 원자적 교체 실패 흐름, 카테고리 삭제 무결성 절차, 대표 클래스 짝, 10만 건 이상 대비 색인 아이디어
+ 2 files changed, 114 insertions(+), 22 deletions(-)
+

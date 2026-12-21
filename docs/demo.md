@@ -1,6 +1,6 @@
 # 실행 기록 (자동 생성)
 
-- 생성: 2026-12-21 14:46:20 · Python 3.12.10 · Windows 11
+- 생성: 2026-12-21 15:06:33 · Python 3.12.10 · Windows 11
 - 만든 방법: `python scripts/demo.py` 가 빈 폴더에서 아래 명령을 실제 프로세스로 차례로 실행하고, 화면 출력과 종료 코드를 그대로 옮겼다.
 - 대화형 입력은 파이프로 넣었고, 넣은 값이 보이도록 `BUDGET_ECHO_INPUT=1` 로 실행했다.
 
@@ -103,7 +103,21 @@ $ python -m budget_app import --from samples/import_sample.csv
 → 종료 코드 0
 ```
 
-**틀린 줄이 섞인 CSV → 올바른 줄만 저장, 틀린 줄은 줄 번호와 이유 표시**
+**`--strict`: 틀린 줄이 하나라도 있으면 아무것도 저장하지 않음 (전부 아니면 전부)**
+
+```text
+$ python -m budget_app import --from samples/import_with_errors.csv --strict
+  [틀림] 3번째 줄: 존재하지 않는 날짜입니다: 2026-13-01
+  [틀림] 4번째 줄: 허용되지 않은 타입입니다: 'spend'
+  [틀림] 5번째 줄: 등록되지 않은 카테고리 'cafe'
+  [틀림] 6번째 줄: 금액은 0보다 커야 합니다: -3000
+  [틀림] 7번째 줄: 금액은 0보다 커야 합니다: 0
+[오류] 틀린 줄이 5개 있어 아무것도 저장하지 않았습니다 (--strict).
+[힌트] 위 줄을 고쳐 다시 실행하거나, --strict 없이 실행하면 올바른 줄만 저장합니다.
+→ 종료 코드 1
+```
+
+**기본(부분 성공): 올바른 줄만 저장, 틀린 줄은 줄 번호와 이유 표시**
 
 ```text
 $ python -m budget_app import --from samples/import_with_errors.csv
@@ -275,8 +289,8 @@ $ python -m budget_app summary --month 2026-10
 $ python -m budget_app budget show
 월       예산(원)  수정 시각
 -------  --------  -------------------
-2026-11   200,000  2026-12-21T14:46:21
-2026-12   300,000  2026-12-21T14:46:21
+2026-11   200,000  2026-12-21T15:06:35
+2026-12   300,000  2026-12-21T15:06:35
 → 종료 코드 0
 ```
 
@@ -476,7 +490,7 @@ $ python -m budget_app add
 
 ```text
 $ python -m budget_app backup
-[백업 완료] data\backups\backup-20261221-144624 (파일 4개, 3,253 B)
+[백업 완료] data\backups\backup-20261221-150638 (파일 4개, 3,253 B)
 → 종료 코드 0
 ```
 
@@ -546,7 +560,7 @@ $ BUDGET_TIMING=1 python -m budget_app summary --month 2027-02
 $ python -m budget_app backup --list
 백업 이름 (최신순)      파일     크기
 ----------------------  ----  -------
-backup-20261221-144624   4개  3,253 B
+backup-20261221-150638   4개  3,253 B
 → 종료 코드 0
 ```
 
@@ -573,15 +587,15 @@ $ head -n 3 data/transactions.jsonl   … (총 22줄)
 
 ```text
 $ head -n 3 data/categories.jsonl   … (총 9줄)
-{"name":"food","created_at":"2026-12-21T14:46:20"}
-{"name":"transport","created_at":"2026-12-21T14:46:20"}
-{"name":"rent","created_at":"2026-12-21T14:46:20"}
+{"name":"food","created_at":"2026-12-21T15:06:33"}
+{"name":"transport","created_at":"2026-12-21T15:06:33"}
+{"name":"rent","created_at":"2026-12-21T15:06:33"}
 ```
 
 ```text
 $ head -n 2 data/budgets.jsonl
-{"month":"2026-11","amount":200000,"updated_at":"2026-12-21T14:46:21"}
-{"month":"2026-12","amount":300000,"updated_at":"2026-12-21T14:46:21"}
+{"month":"2026-11","amount":200000,"updated_at":"2026-12-21T15:06:35"}
+{"month":"2026-12","amount":300000,"updated_at":"2026-12-21T15:06:35"}
 ```
 
 ```text
@@ -596,11 +610,11 @@ $ head -n 2 data/recurring.jsonl
 ```
 
 ```text
-$ tail -n 6 data/app.log   … (총 40줄)
-2026-12-21T14:46:25 | OK   | 0 | 0.006s | recurring action=add
-2026-12-21T14:46:25 | OK   | 0 | 0.006s | recurring action=add
-2026-12-21T14:46:25 | OK   | 0 | 0.005s | recurring action=apply month=2027-02
-2026-12-21T14:46:25 | OK   | 0 | 0.002s | recurring action=apply month=2027-02
-2026-12-21T14:46:25 | OK   | 0 | 0.002s | summary month=2027-02 top=3
-2026-12-21T14:46:25 | OK   | 0 | 0.002s | backup show_list=True
+$ tail -n 6 data/app.log   … (총 41줄)
+2026-12-21T15:06:38 | OK   | 0 | 0.006s | recurring action=add
+2026-12-21T15:06:38 | OK   | 0 | 0.005s | recurring action=add
+2026-12-21T15:06:38 | OK   | 0 | 0.005s | recurring action=apply month=2027-02
+2026-12-21T15:06:38 | OK   | 0 | 0.002s | recurring action=apply month=2027-02
+2026-12-21T15:06:39 | OK   | 0 | 0.002s | summary month=2027-02 top=3
+2026-12-21T15:06:39 | OK   | 0 | 0.002s | backup show_list=True
 ```
