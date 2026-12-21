@@ -6,6 +6,7 @@ import argparse
 
 from budget_app.commands import SubParsers, new_command, opt
 from budget_app.context import AppContext
+from budget_app.decorators import validate_options
 from budget_app.formatting import transaction_detail
 from budget_app.validators import (parse_amount, parse_category_name, parse_date, parse_memo, parse_tags, parse_tx_id,
                                    parse_type)
@@ -45,18 +46,13 @@ def _show(value: object) -> str:
     return str(value) if value != "" else "(없음)"
 
 
+# 입력값은 @validate_options 가 파일을 열기 전에 모두 검사·변환해 둔다 (주지 않은 옵션은 None 그대로)
+@validate_options(tx_id=parse_tx_id, date=parse_date, tx_type=parse_type, category=parse_category_name,
+                  amount=parse_amount, memo=parse_memo, tags=parse_tags)
 def run(args: argparse.Namespace) -> int:
-    tx_id = parse_tx_id(args.tx_id)
-    # 1) 입력값부터 모두 검사 (파일을 건드리기 전에)
-    changes = {
-        "date": parse_date(args.date) if args.date is not None else None,
-        "type": parse_type(args.tx_type) if args.tx_type is not None else None,
-        "category": parse_category_name(args.category) if args.category is not None else None,
-        "amount": parse_amount(args.amount) if args.amount is not None else None,
-        "memo": parse_memo(args.memo) if args.memo is not None else None,
-        "tags": parse_tags(args.tags) if args.tags is not None else None,
-    }
-    # 2) 저장
+    tx_id = args.tx_id
+    changes = {"date": args.date, "type": args.tx_type, "category": args.category,
+               "amount": args.amount, "memo": args.memo, "tags": args.tags}
     ctx = AppContext.open(args.data_dir)
     before, after = ctx.service.update_transaction(tx_id, **changes)
     print(f"[수정 완료] id={tx_id}")

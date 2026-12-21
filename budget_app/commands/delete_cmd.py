@@ -6,6 +6,7 @@ import argparse
 
 from budget_app.commands import SubParsers, new_command, opt
 from budget_app.context import AppContext
+from budget_app.decorators import validate_options
 from budget_app.formatting import transaction_detail
 from budget_app.validators import parse_tx_id
 
@@ -26,8 +27,9 @@ def register(sub: SubParsers) -> None:
     parser.set_defaults(func=run)
 
 
+@validate_options(tx_id=parse_tx_id)
 def run(args: argparse.Namespace) -> int:
-    tx_id = parse_tx_id(args.tx_id)
+    tx_id = args.tx_id
     ctx = AppContext.open(args.data_dir)
     removed = ctx.service.delete_transaction(tx_id)
     print(f"[삭제 완료] id={tx_id}")

@@ -6,6 +6,7 @@ import argparse
 
 from budget_app.commands import SubParsers, new_command, new_group, opt
 from budget_app.context import AppContext
+from budget_app.decorators import validate_options
 from budget_app.formatting import budget_lines, money
 from budget_app.validators import parse_amount, parse_month
 
@@ -37,8 +38,9 @@ def register(sub: SubParsers) -> None:
     p.set_defaults(func=run_remove)
 
 
+@validate_options(month=parse_month, amount=parse_amount)
 def run_set(args: argparse.Namespace) -> int:
-    month, amount = parse_month(args.month), parse_amount(args.amount)
+    month, amount = args.month, args.amount
     ctx = AppContext.open(args.data_dir)
     previous = ctx.service.set_budget(month, amount)
     changed = f" (이전 {money(previous.amount)}에서 변경)" if previous else ""
@@ -46,10 +48,11 @@ def run_set(args: argparse.Namespace) -> int:
     return 0
 
 
+@validate_options(month=parse_month)
 def run_show(args: argparse.Namespace) -> int:
     ctx = AppContext.open(args.data_dir)
     if args.month:
-        month = parse_month(args.month)
+        month = args.month
         budget = ctx.service.get_budget(month)
         print(f"{month} 예산: {money(budget.amount)}" if budget else f"{month} 예산이 설정되어 있지 않습니다.")
         return 0
@@ -62,8 +65,9 @@ def run_show(args: argparse.Namespace) -> int:
     return 0
 
 
+@validate_options(month=parse_month)
 def run_remove(args: argparse.Namespace) -> int:
-    month = parse_month(args.month)
+    month = args.month
     ctx = AppContext.open(args.data_dir)
     removed = ctx.service.remove_budget(month)
     print(f"[삭제 완료] {month} 예산 {money(removed.amount)}")

@@ -6,9 +6,10 @@ import argparse
 from pathlib import Path
 
 from budget_app.commands import SubParsers, new_command, opt
-from budget_app.commands.search_cmd import add_filter_options, build_filter, describe
+from budget_app.commands.search_cmd import FILTER_RULES, add_filter_options, build_filter, describe
 from budget_app.context import AppContext
 from budget_app.csv_io import export_csv, import_csv, schema_text
+from budget_app.decorators import validate_options
 from budget_app.errors import UsageError
 
 NAME = "import"
@@ -65,6 +66,7 @@ def run_import(args: argparse.Namespace) -> int:
     return 0
 
 
+@validate_options(**FILTER_RULES)
 def run_export(args: argparse.Namespace) -> int:
     if not (args.month or args.date_from or args.date_to):
         raise UsageError("export 에는 기간 조건이 필요합니다.", "--month YYYY-MM 또는 --from YYYY-MM-DD --to YYYY-MM-DD 를 함께 쓰세요.")

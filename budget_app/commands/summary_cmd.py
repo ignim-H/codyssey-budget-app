@@ -7,8 +7,9 @@ from datetime import date
 
 from budget_app.commands import SubParsers, new_command, opt
 from budget_app.context import AppContext
+from budget_app.decorators import validate_options
 from budget_app.formatting import summary_lines
-from budget_app.validators import parse_month, parse_positive_int
+from budget_app.validators import parse_month, positive
 
 NAME = "summary"
 
@@ -29,10 +30,10 @@ def register(sub: SubParsers) -> None:
     parser.set_defaults(func=run)
 
 
+@validate_options(month=parse_month, top=positive("--top"))
 def run(args: argparse.Namespace) -> int:
-    month = parse_month(args.month) if args.month else date.today().strftime("%Y-%m")
-    top = parse_positive_int(args.top, "--top")
+    month = args.month or date.today().strftime("%Y-%m")
     ctx = AppContext.open(args.data_dir)
-    for line in summary_lines(ctx.service.summarize(month, top)):
+    for line in summary_lines(ctx.service.summarize(month, args.top)):
         print(line)
     return 0
