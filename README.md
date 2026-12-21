@@ -348,13 +348,13 @@ heapq.nlargest(limit, items, key=Transaction.sort_key)
 **측정 결과** (`python scripts/stream_benchmark.py`, 전체는 [docs/stream_benchmark.md](docs/stream_benchmark.md))
 
 <!-- BENCH:START -->
-측정: 거래 **100,000건** (파일 14.0 MB) · Python 3.13 · Linux · `python scripts/stream_benchmark.py` 로 직접 다시 잴 수 있음
+측정: 거래 **100,000건** (파일 14.0 MB) · Python 3.12.10 · Windows · `python scripts/stream_benchmark.py` 로 직접 다시 잴 수 있음
 
 | 작업 | 제너레이터 스트리밍 (이 프로그램) | 전체를 리스트로 읽기 | 메모리 차이 |
 | --- | --- | --- | --- |
-| `list --limit 5` | **0.05 MB** · 1.96s | 76.9 MB · 2.81s | 약 1535배 |
-| `summary --month 2023-06` | **0.05 MB** · 2.20s | 76.9 MB · 2.53s | 약 1597배 |
-| `search --category culture (금액 9만 이상)` | **0.84 MB** · 1.82s | 76.9 MB · 1.94s | 약 92배 |
+| `list --limit 5` | **0.32 MB** · 2.10s | 76.9 MB · 2.21s | 약 244배 |
+| `summary --month 2023-06` | **0.06 MB** · 2.30s | 76.9 MB · 2.27s | 약 1386배 |
+| `search --category culture (금액 9만 이상)` | **0.84 MB** · 1.72s | 76.9 MB · 1.80s | 약 91배 |
 <!-- BENCH:END -->
 
 시간은 두 방식 모두 파일 전체를 한 번 읽으므로 비슷합니다. 차이는 **메모리**에서 납니다. 스트리밍은 거래가 늘어도 메모리 사용량이 거의 그대로입니다.
@@ -468,7 +468,8 @@ python -m unittest discover -s tests -v
 ```
 
 <!-- TESTS:START -->
-69개 테스트 통과 (Python 3.13 · Linux, Python 3.10 에서도 통과)
+**69개 테스트 통과** (1.356초) · Python 3.12.10 · Windows 10.0.26300  
+개발 중에는 Python 3.10 과 3.13 에서도 같은 테스트가 통과하는 것을 확인했습니다 (최소 버전 3.10 보장).
 <!-- TESTS:END -->
 
 | 파일 | 확인하는 것 |

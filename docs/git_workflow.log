@@ -1,0 +1,223 @@
+$ cd ~/Documents/codyssey-budget-app
+$ git init -b main
+Initialized empty Git repository in ~/Documents/codyssey-budget-app/.git/
+
+$ git remote add origin https://github.com/ignim-H/codyssey-budget-app.git
+
+$ git add -A
+warning: in the working copy of '.gitignore', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'README.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'budget_app/__init__.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'budget_app/__main__.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'budget_app/cli.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'budget_app/commands/__init__.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'budget_app/decorators.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'budget_app/errors.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'tests/test_decorators.py', LF will be replaced by CRLF the next time Git touches it
+
+$ git commit -m "Chore: 프로젝트 뼈대 - 패키지 구조, 오류·종료 코드, 공통 데코레이터(예외 처리·로그·시간 측정·재시도), CLI 진입점"
+[main (root-commit) 65b5317] Chore: 프로젝트 뼈대 - 패키지 구조, 오류·종료 코드, 공통 데코레이터(예외 처리·로그·시간 측정·재시도), CLI 진입점
+ 9 files changed, 560 insertions(+)
+ create mode 100644 .gitignore
+ create mode 100644 README.md
+ create mode 100644 budget_app/__init__.py
+ create mode 100644 budget_app/__main__.py
+ create mode 100644 budget_app/cli.py
+ create mode 100644 budget_app/commands/__init__.py
+ create mode 100644 budget_app/decorators.py
+ create mode 100644 budget_app/errors.py
+ create mode 100644 tests/test_decorators.py
+
+$ git push -u origin main
+To https://github.com/ignim-H/codyssey-budget-app.git
+ * [new branch]      main -> main
+branch 'main' set up to track 'origin/main'.
+
+$ git add -A
+warning: in the working copy of 'budget_app/models.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'budget_app/validators.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'tests/test_models.py', LF will be replaced by CRLF the next time Git touches it
+
+$ git commit -m "Feat: 데이터 모델(Transaction dataclass, 타입 힌트)과 입력 검증 규칙"
+[main 2107764] Feat: 데이터 모델(Transaction dataclass, 타입 힌트)과 입력 검증 규칙
+ 3 files changed, 365 insertions(+)
+ create mode 100644 budget_app/models.py
+ create mode 100644 budget_app/validators.py
+ create mode 100644 tests/test_models.py
+
+$ git add -A
+warning: in the working copy of 'budget_app/models.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'budget_app/validators.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'tests/test_models.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'budget_app/storage.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'tests/test_storage.py', LF will be replaced by CRLF the next time Git touches it
+
+$ git commit -m "Feat: JSONL 저장소 - 제너레이터 스트리밍 읽기, 추가, 임시 파일+원자적 교체, id 번호표, 초기화"
+[main e9f2e29] Feat: JSONL 저장소 - 제너레이터 스트리밍 읽기, 추가, 임시 파일+원자적 교체, id 번호표, 초기화
+ 2 files changed, 445 insertions(+)
+ create mode 100644 budget_app/storage.py
+ create mode 100644 tests/test_storage.py
+
+$ git add -A
+warning: in the working copy of 'budget_app/commands/add.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'budget_app/commands/budget_cmd.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'budget_app/commands/category_cmd.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'budget_app/commands/list_cmd.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'budget_app/commands/search_cmd.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'budget_app/commands/summary_cmd.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'budget_app/context.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'budget_app/formatting.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'budget_app/prompts.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'budget_app/services.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'tests/support.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'tests/test_cli.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'tests/test_services.py', LF will be replaced by CRLF the next time Git touches it
+
+$ git commit -m "Feat: 서비스 계층 + add(대화형)/list/search/summary/budget/category 명령"
+[main 2f0aeff] Feat: 서비스 계층 + add(대화형)/list/search/summary/budget/category 명령
+ 13 files changed, 1010 insertions(+)
+ create mode 100644 budget_app/commands/add.py
+ create mode 100644 budget_app/commands/budget_cmd.py
+ create mode 100644 budget_app/commands/category_cmd.py
+ create mode 100644 budget_app/commands/list_cmd.py
+ create mode 100644 budget_app/commands/search_cmd.py
+ create mode 100644 budget_app/commands/summary_cmd.py
+ create mode 100644 budget_app/context.py
+ create mode 100644 budget_app/formatting.py
+ create mode 100644 budget_app/prompts.py
+ create mode 100644 budget_app/services.py
+ create mode 100644 tests/support.py
+ create mode 100644 tests/test_cli.py
+ create mode 100644 tests/test_services.py
+
+$ git add -A
+warning: in the working copy of 'budget_app/commands/delete_cmd.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'budget_app/commands/update_cmd.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'tests/test_cli_edit.py', LF will be replaced by CRLF the next time Git touches it
+
+$ git commit -m "Feat: update(옵션 방식으로 고정)/delete 명령 - 없는 id 처리, 원자적 재작성"
+[main 2205999] Feat: update(옵션 방식으로 고정)/delete 명령 - 없는 id 처리, 원자적 재작성
+ 3 files changed, 171 insertions(+)
+ create mode 100644 budget_app/commands/delete_cmd.py
+ create mode 100644 budget_app/commands/update_cmd.py
+ create mode 100644 tests/test_cli_edit.py
+
+$ git add -A
+warning: in the working copy of 'budget_app/commands/delete_cmd.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'budget_app/commands/update_cmd.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'tests/test_cli_edit.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'budget_app/commands/io_cmd.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'budget_app/csv_io.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'samples/import_sample.csv', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'samples/import_with_errors.csv', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'tests/test_csv_io.py', LF will be replaced by CRLF the next time Git touches it
+
+$ git commit -m "Feat: CSV import/export (고정 스키마, export 기간 조건 필수) + 예시 CSV"
+[main a22771a] Feat: CSV import/export (고정 스키마, export 기간 조건 필수) + 예시 CSV
+ 5 files changed, 317 insertions(+)
+ create mode 100644 budget_app/commands/io_cmd.py
+ create mode 100644 budget_app/csv_io.py
+ create mode 100644 samples/import_sample.csv
+ create mode 100644 samples/import_with_errors.csv
+ create mode 100644 tests/test_csv_io.py
+
+$ git checkout -b feature/backup-recurring
+Switched to a new branch 'feature/backup-recurring'
+
+$ git add -A
+warning: in the working copy of 'budget_app/commands/io_cmd.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'budget_app/csv_io.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'samples/import_sample.csv', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'samples/import_with_errors.csv', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'tests/test_csv_io.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'budget_app/backup.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'budget_app/commands/backup_cmd.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'budget_app/commands/recurring_cmd.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'budget_app/recurring.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'tests/test_bonus.py', LF will be replaced by CRLF the next time Git touches it
+
+$ git commit -m "Feat(보너스): 백업/복원(타임스탬프 폴더), 반복 내역(recurring) 자동 생성"
+[feature/backup-recurring 7ad6db1] Feat(보너스): 백업/복원(타임스탬프 폴더), 반복 내역(recurring) 자동 생성
+ 5 files changed, 387 insertions(+)
+ create mode 100644 budget_app/backup.py
+ create mode 100644 budget_app/commands/backup_cmd.py
+ create mode 100644 budget_app/commands/recurring_cmd.py
+ create mode 100644 budget_app/recurring.py
+ create mode 100644 tests/test_bonus.py
+
+$ git push -u origin feature/backup-recurring
+remote: 
+remote: Create a pull request for 'feature/backup-recurring' on GitHub by visiting:        
+remote:      https://github.com/ignim-H/codyssey-budget-app/pull/new/feature/backup-recurring        
+remote: 
+To https://github.com/ignim-H/codyssey-budget-app.git
+ * [new branch]      feature/backup-recurring -> feature/backup-recurring
+branch 'feature/backup-recurring' set up to track 'origin/feature/backup-recurring'.
+
+$ git checkout main
+Switched to branch 'main'
+Your branch is ahead of 'origin/main' by 5 commits.
+  (use "git push" to publish your local commits)
+
+$ git merge --no-ff feature/backup-recurring -m "Merge: feature/backup-recurring 브랜치 병합 (백업·반복 내역)"
+Merge made by the 'ort' strategy.
+ budget_app/backup.py                 |  79 +++++++++++++++++++++++
+ budget_app/commands/backup_cmd.py    |  51 +++++++++++++++
+ budget_app/commands/recurring_cmd.py |  90 ++++++++++++++++++++++++++
+ budget_app/recurring.py              | 118 +++++++++++++++++++++++++++++++++++
+ tests/test_bonus.py                  |  49 +++++++++++++++
+ 5 files changed, 387 insertions(+)
+ create mode 100644 budget_app/backup.py
+ create mode 100644 budget_app/commands/backup_cmd.py
+ create mode 100644 budget_app/commands/recurring_cmd.py
+ create mode 100644 budget_app/recurring.py
+ create mode 100644 tests/test_bonus.py
+
+$ git checkout -b feature/table-format
+Switched to a new branch 'feature/table-format'
+
+$ git add -A
+warning: in the working copy of 'budget_app/formatting.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'tests/test_formatting.py', LF will be replaced by CRLF the next time Git touches it
+
+$ git commit -m "Feat(보너스): 외부 라이브러리 없이 한글 폭을 계산하는 표 정렬 출력"
+[feature/table-format 212ddc4] Feat(보너스): 외부 라이브러리 없이 한글 폭을 계산하는 표 정렬 출력
+ 2 files changed, 112 insertions(+), 14 deletions(-)
+ create mode 100644 tests/test_formatting.py
+
+$ git push -u origin feature/table-format
+remote: 
+remote: Create a pull request for 'feature/table-format' on GitHub by visiting:        
+remote:      https://github.com/ignim-H/codyssey-budget-app/pull/new/feature/table-format        
+remote: 
+To https://github.com/ignim-H/codyssey-budget-app.git
+ * [new branch]      feature/table-format -> feature/table-format
+branch 'feature/table-format' set up to track 'origin/feature/table-format'.
+
+$ git checkout main
+Switched to branch 'main'
+Your branch is ahead of 'origin/main' by 7 commits.
+  (use "git push" to publish your local commits)
+
+$ git merge --no-ff feature/table-format -m "Merge: feature/table-format 브랜치 병합 (표 정렬 출력)"
+Merge made by the 'ort' strategy.
+ budget_app/formatting.py | 90 ++++++++++++++++++++++++++++++++++++++++--------
+ tests/test_formatting.py | 36 +++++++++++++++++++
+ 2 files changed, 112 insertions(+), 14 deletions(-)
+ create mode 100644 tests/test_formatting.py
+
+$ git add -A
+warning: in the working copy of 'README.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'scripts/demo.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'scripts/stream_benchmark.py', LF will be replaced by CRLF the next time Git touches it
+
+$ git commit -m "Docs: README (실행 방법·저장 형식·CSV 스키마·계층 구조·스트리밍·데코레이터·타입 힌트·종료 코드) + 실행 기록·측정 스크립트"
+[main 01488e7] Docs: README (실행 방법·저장 형식·CSV 스키마·계층 구조·스트리밍·데코레이터·타입 힌트·종료 코드) + 실행 기록·측정 스크립트
+ 3 files changed, 817 insertions(+), 12 deletions(-)
+ create mode 100644 scripts/demo.py
+ create mode 100644 scripts/stream_benchmark.py
+
+$ git push origin main
+To https://github.com/ignim-H/codyssey-budget-app.git
+   65b5317..01488e7  main -> main
+

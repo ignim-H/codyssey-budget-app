@@ -1,0 +1,77 @@
+$ python -m unittest discover -s tests -v
+# Python 3.12.10 · Windows 10.0.26300
+
+test_backup_list_restore (test_bonus.BackupTest.test_backup_list_restore) ... ok
+test_rule_apply_is_idempotent_and_clamps_day (test_bonus.RecurringTest.test_rule_apply_is_idempotent_and_clamps_day) ... ok
+test_add_aborted_when_input_ends_saves_nothing (test_cli.AddCommandTest.test_add_aborted_when_input_ends_saves_nothing) ... ok
+test_add_can_register_new_category_on_the_spot (test_cli.AddCommandTest.test_add_can_register_new_category_on_the_spot) ... ok
+test_add_with_reprompt_on_every_kind_of_mistake (test_cli.AddCommandTest.test_add_with_reprompt_on_every_kind_of_mistake) ... ok
+test_first_run_initializes_files (test_cli.CliBasicsTest.test_first_run_initializes_files) ... ok
+test_help_in_every_notation (test_cli.CliBasicsTest.test_help_in_every_notation) ... ok
+test_usage_error_is_exit_2_without_traceback (test_cli.CliBasicsTest.test_usage_error_is_exit_2_without_traceback) ... ok
+test_exit_codes (test_cli.ProcessTest.test_exit_codes) ... ok
+test_budget_and_summary (test_cli.QueryCommandsTest.test_budget_and_summary) ... ok
+test_category_remove_blocked_then_replaced (test_cli.QueryCommandsTest.test_category_remove_blocked_then_replaced) ... ok
+test_list_limit_both_notations (test_cli.QueryCommandsTest.test_list_limit_both_notations) ... ok
+test_search (test_cli.QueryCommandsTest.test_search) ... ok
+test_delete (test_cli_edit.EditCommandsTest.test_delete) ... ok
+test_new_id_after_delete_is_not_reused (test_cli_edit.EditCommandsTest.test_new_id_after_delete_is_not_reused) ... ok
+test_update_only_given_fields (test_cli_edit.EditCommandsTest.test_update_only_given_fields) ... ok
+test_update_single_dash_options_and_short_id (test_cli_edit.EditCommandsTest.test_update_single_dash_options_and_short_id) ... ok
+test_update_validation_and_missing_id (test_cli_edit.EditCommandsTest.test_update_validation_and_missing_id) ... ok
+test_dry_run_and_skip_duplicates (test_csv_io.CsvTest.test_dry_run_and_skip_duplicates) ... ok
+test_export_requires_period_and_protects_existing_file (test_csv_io.CsvTest.test_export_requires_period_and_protects_existing_file) ... ok
+test_export_round_trip (test_csv_io.CsvTest.test_export_round_trip) ... ok
+test_import_accepts_excel_bom_and_cp949_is_explained (test_csv_io.CsvTest.test_import_accepts_excel_bom_and_cp949_is_explained) ... ok
+test_import_rejects_wrong_header_and_missing_file (test_csv_io.CsvTest.test_import_rejects_wrong_header_and_missing_file) ... ok
+test_import_reports_bad_rows_and_keeps_good_ones (test_csv_io.CsvTest.test_import_reports_bad_rows_and_keeps_good_ones) ... ok
+test_import_sample (test_csv_io.CsvTest.test_import_sample) ... ok
+test_app_error_becomes_message_hint_and_exit_code (test_decorators.HandleErrorsTest.test_app_error_becomes_message_hint_and_exit_code) ... ok
+test_keyboard_interrupt (test_decorators.HandleErrorsTest.test_keyboard_interrupt) ... ok
+test_unexpected_exception_has_no_stacktrace (test_decorators.HandleErrorsTest.test_unexpected_exception_has_no_stacktrace) ... ok
+test_writes_one_line_per_command_with_status (test_decorators.LogExecutionTest.test_writes_one_line_per_command_with_status) ... ok
+test_retry_gives_up (test_decorators.TimedRetryTest.test_retry_gives_up) ... ok
+test_retry_until_success (test_decorators.TimedRetryTest.test_retry_until_success) ... ok
+test_timed_prints_only_when_enabled (test_decorators.TimedRetryTest.test_timed_prints_only_when_enabled) ... ok
+test_korean_takes_two_columns (test_formatting.FormattingTest.test_korean_takes_two_columns) ... ok
+test_table_columns_line_up (test_formatting.FormattingTest.test_table_columns_line_up) ... ok
+test_transaction_table (test_formatting.FormattingTest.test_transaction_table) ... ok
+test_truncate_keeps_width (test_formatting.FormattingTest.test_truncate_keeps_width) ... ok
+test_immutable_and_with_changes (test_models.TransactionTest.test_immutable_and_with_changes) ... ok
+test_invariants (test_models.TransactionTest.test_invariants) ... ok
+test_month_signed_and_sort_key (test_models.TransactionTest.test_month_signed_and_sort_key) ... ok
+test_round_trip (test_models.TransactionTest.test_round_trip) ... ok
+test_summary_budget_math (test_models.TransactionTest.test_summary_budget_math) ... ok
+test_amount (test_models.ValidatorTest.test_amount) ... ok
+test_category_and_tags (test_models.ValidatorTest.test_category_and_tags) ... ok
+test_date (test_models.ValidatorTest.test_date) ... ok
+test_month (test_models.ValidatorTest.test_month) ... ok
+test_tx_id (test_models.ValidatorTest.test_tx_id) ... ok
+test_type (test_models.ValidatorTest.test_type) ... ok
+test_add_requires_registered_category (test_services.ServiceTest.test_add_requires_registered_category) ... ok
+test_category_add_remove_rules (test_services.ServiceTest.test_category_add_remove_rules) ... ok
+test_filter_rejects_reversed_range (test_services.ServiceTest.test_filter_rejects_reversed_range) ... ok
+test_list_recent_is_newest_first_with_limit_and_total (test_services.ServiceTest.test_list_recent_is_newest_first_with_limit_and_total) ... ok
+test_month_range (test_services.ServiceTest.test_month_range) ... ok
+test_search_filters (test_services.ServiceTest.test_search_filters) ... ok
+test_summary_empty_month (test_services.ServiceTest.test_summary_empty_month) ... ok
+test_summary_with_budget (test_services.ServiceTest.test_summary_with_budget) ... ok
+test_update_and_delete (test_services.ServiceTest.test_update_and_delete) ... ok
+test_crash_while_writing_keeps_original (test_storage.AtomicWriteTest.test_crash_while_writing_keeps_original) ... ok
+test_not_found_leaves_file_untouched (test_storage.AtomicWriteTest.test_not_found_leaves_file_untouched) ... ok
+test_replace_category (test_storage.AtomicWriteTest.test_replace_category) ... ok
+test_update_and_delete (test_storage.AtomicWriteTest.test_update_and_delete) ... ok
+test_counter_rebuilt_from_data_when_meta_missing (test_storage.IdTest.test_counter_rebuilt_from_data_when_meta_missing) ... ok
+test_ids_are_never_reused_after_delete (test_storage.IdTest.test_ids_are_never_reused_after_delete) ... ok
+test_budget_set_replaces_same_month (test_storage.StoresTest.test_budget_set_replaces_same_month) ... ok
+test_generic_jsonl_file (test_storage.StoresTest.test_generic_jsonl_file) ... ok
+test_initialize_creates_three_files_and_default_categories (test_storage.StoresTest.test_initialize_creates_three_files_and_default_categories) ... ok
+test_missing_file_streams_nothing (test_storage.StreamingTest.test_missing_file_streams_nothing) ... ok
+test_stops_reading_when_caller_stops (test_storage.StreamingTest.test_stops_reading_when_caller_stops) ... ok
+test_stream_is_a_lazy_generator (test_storage.StreamingTest.test_stream_is_a_lazy_generator) ... ok
+test_utf8_korean_round_trip (test_storage.StreamingTest.test_utf8_korean_round_trip) ... ok
+
+----------------------------------------------------------------------
+Ran 69 tests in 1.356s
+
+OK
