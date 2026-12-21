@@ -22,6 +22,16 @@ class CsvTest(TempDataDirTest):
         for line_no in (3, 4, 5, 6, 7):
             self.assertIn(f"{line_no}번째 줄", out)
 
+    def test_strict_saves_nothing_when_any_row_is_bad(self):
+        code, out, err = self.cli("import", "--from", str(WITH_ERRORS), "--strict")
+        self.assertEqual(code, 1)
+        self.assertIn("[틀림] 3번째 줄", out)
+        self.assertIn("아무것도 저장하지 않았습니다", err)
+        self.assertEqual((self.data_dir / "transactions.jsonl").read_text(encoding="utf-8"), "")
+        code, out, _ = self.cli("import", "--from", str(SAMPLE), "--strict")   # 틀린 줄이 없으면 그대로 저장
+        self.assertEqual(code, 0)
+        self.assertIn("imported=18", out)
+
     def test_dry_run_and_skip_duplicates(self):
         code, out, _ = self.cli("import", "--from", str(SAMPLE), "--dry-run")
         self.assertIn("검사 완료(저장 안 함)", out)

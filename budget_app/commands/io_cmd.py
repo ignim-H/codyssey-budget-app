@@ -10,7 +10,7 @@ from budget_app.commands.search_cmd import FILTER_RULES, add_filter_options, bui
 from budget_app.context import AppContext
 from budget_app.csv_io import export_csv, import_csv, schema_text
 from budget_app.decorators import validate_options
-from budget_app.errors import UsageError
+from budget_app.errors import UsageError, ValidationError
 
 NAME = "import"
 
@@ -22,12 +22,14 @@ CSV 형식 (UTF-8, 첫 줄은 헤더):
 """
 
 IMPORT_EPILOG = SCHEMA + """
-틀린 줄은 건너뛰고 줄 번호와 이유를 보여 줍니다. 올바른 줄은 한 번에 저장합니다.
+틀린 줄은 건너뛰고 줄 번호와 이유를 보여 줍니다. 올바른 줄은 한 번에 저장합니다(부분 성공).
+--strict 를 주면 틀린 줄이 하나라도 있을 때 아무것도 저장하지 않습니다(전부 아니면 전부).
 
 예시:
   python -m budget_app import --from samples/import_sample.csv
   python -m budget_app import --from bank.csv --dry-run            저장하지 않고 검사만
   python -m budget_app import --from bank.csv --skip-duplicates    이미 있는 거래와 같은 줄은 건너뜀
+  python -m budget_app import --from bank.csv --strict             한 줄이라도 틀리면 저장 안 함
 """
 
 EXPORT_EPILOG = SCHEMA + """
@@ -45,6 +47,7 @@ def register(sub: SubParsers) -> None:
     opt(p, "from", dest="source", required=True, metavar="CSV", help="가져올 CSV 파일")
     opt(p, "dry-run", dest="dry_run", action="store_true", help="저장하지 않고 검사 결과만 보기")
     opt(p, "skip-duplicates", dest="skip_duplicates", action="store_true", help="날짜·타입·카테고리·금액·메모가 같은 거래는 건너뜀")
+    opt(p, "strict", action="store_true", help="틀린 줄이 하나라도 있으면 아무것도 저장하지 않음")
     p.set_defaults(func=run_import)
 
     p = new_command(sub, "export", "CSV 내보내기 (기간 조건 필수)", epilog=EXPORT_EPILOG)
@@ -57,9 +60,13 @@ def register(sub: SubParsers) -> None:
 
 def run_import(args: argparse.Namespace) -> int:
     ctx = AppContext.open(args.data_dir)
-    report = import_csv(ctx.service, Path(args.source), dry_run=args.dry_run, skip_duplicates=args.skip_duplicates)
+    report = import_csv(ctx.service, Path(args.source), dry_run=args.dry_run, skip_duplicates=args.skip_duplicates,
+                        strict=args.strict)
     for line_no, reason in report.skipped:
-        print(f"  [건너뜀] {line_no}번째 줄: {reason}")
+        print(f"  [{'틀림' if report.aborted else '건너뜀'}] {line_no}번째 줄: {reason}")
+    if report.aborted:
+        raise ValidationError(f"틀린 줄이 {len(report.skipped)}개 있어 아무것도 저장하지 않았습니다 (--strict).",
+                              "위 줄을 고쳐 다시 실행하거나, --strict 없이 실행하면 올바른 줄만 저장합니다.")
     label = "검사 완료(저장 안 함)" if report.dry_run else "완료"
     ids = f" (id {report.imported[0].id} ~ {report.imported[-1].id})" if report.imported and not report.dry_run else ""
     print(f"[{label}] imported={len(report.imported)}, skipped={len(report.skipped)}{ids}")

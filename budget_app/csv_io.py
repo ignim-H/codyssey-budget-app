@@ -36,6 +36,7 @@ class ImportReport:
     imported: list[Transaction] = field(default_factory=list)
     skipped: list[tuple[int, str]] = field(default_factory=list)   # (CSV 줄 번호, 이유)
     dry_run: bool = False
+    aborted: bool = False    # --strict 인데 틀린 줄이 있어 아무것도 저장하지 않음
 
 
 def _read_rows(path: Path) -> Iterator[tuple[int, dict[str, str]]]:
@@ -65,8 +66,14 @@ def _duplicate_key(tx: Transaction) -> tuple[object, ...]:
 
 
 @timed("CSV 가져오기")
-def import_csv(service: LedgerService, path: Path, *, dry_run: bool = False, skip_duplicates: bool = False) -> ImportReport:
-    """올바른 줄만 등록하고, 틀린 줄은 줄 번호와 이유를 모아 돌려준다. 저장은 마지막에 한 번에 한다."""
+def import_csv(service: LedgerService, path: Path, *, dry_run: bool = False, skip_duplicates: bool = False,
+               strict: bool = False) -> ImportReport:
+    """CSV 를 끝까지 검사한 뒤 저장은 마지막에 한 번에 한다.
+
+    - 기본(부분 성공): 올바른 줄만 저장하고, 틀린 줄은 줄 번호와 이유를 모아 돌려준다
+    - strict=True(전부 아니면 전부): 틀린 줄이 하나라도 있으면 아무것도 저장하지 않는다
+    어느 쪽이든 검사가 끝나기 전에는 파일에 쓰지 않으므로 '반쯤 들어간 상태' 가 생기지 않는다.
+    """
     report = ImportReport(dry_run=dry_run)
     categories = set(service.categories.names())
     existing: set[tuple[object, ...]] = set()
@@ -89,6 +96,9 @@ def import_csv(service: LedgerService, path: Path, *, dry_run: bool = False, ski
             continue
         existing.add(_duplicate_key(tx))
         drafts.append((line_no, tx))
+    if strict and report.skipped:
+        report.aborted = True
+        return report
     if drafts and not dry_run:
         ids = service.transactions.next_ids(len(drafts))
         report.imported = [tx.with_changes(id=tx_id) for (_, tx), tx_id in zip(drafts, ids)]
