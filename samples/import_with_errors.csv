@@ -1,0 +1,8 @@
+date,type,category,amount,memo,tags
+2026-12-19,expense,food,12000,점심,meal
+2026-13-01,expense,food,5000,없는 달,
+2026-12-19,spend,food,5000,잘못된 타입,
+2026-12-19,expense,cafe,4500,등록 안 된 카테고리,
+2026-12-19,expense,food,-3000,음수 금액,
+2026-12-19,expense,food,0,0원,
+2026-12-20,income,allowance,50000,이모 용돈,gift
