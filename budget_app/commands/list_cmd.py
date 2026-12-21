@@ -6,8 +6,9 @@ import argparse
 
 from budget_app.commands import SubParsers, new_command, opt
 from budget_app.context import AppContext
+from budget_app.decorators import validate_options
 from budget_app.formatting import transaction_table
-from budget_app.validators import parse_positive_int
+from budget_app.validators import positive
 
 NAME = "list"
 DEFAULT_LIMIT = 20
@@ -27,10 +28,10 @@ def register(sub: SubParsers) -> None:
     parser.set_defaults(func=run)
 
 
+@validate_options(limit=positive("--limit"))
 def run(args: argparse.Namespace) -> int:
-    limit = parse_positive_int(args.limit, "--limit")
     ctx = AppContext.open(args.data_dir)
-    rows, total = ctx.service.list_recent(limit)
+    rows, total = ctx.service.list_recent(args.limit)
     if not rows:
         print("기록된 거래가 없습니다. add 로 첫 거래를 추가해 보세요.")
         return 0

@@ -6,11 +6,12 @@ import argparse
 
 from budget_app.commands import SubParsers, new_command, opt
 from budget_app.context import AppContext
+from budget_app.decorators import Rule, validate_options
 from budget_app.errors import UsageError
 from budget_app.formatting import money, transaction_table
 from budget_app.models import TYPE_LABELS
 from budget_app.services import LedgerService, TransactionFilter, month_range
-from budget_app.validators import parse_category_name, parse_date, parse_month, parse_positive_int, parse_tags, parse_type
+from budget_app.validators import parse_category_name, parse_date, parse_month, parse_tag_list, parse_type, positive
 
 NAME = "search"
 
@@ -43,22 +44,25 @@ def add_filter_options(parser: argparse.ArgumentParser) -> None:
     opt(parser, "type", dest="tx_type", metavar="income|expense", help="타입")
 
 
+# search 와 export 가 함께 쓰는 옵션 검증 규칙 (@validate_options(**FILTER_RULES))
+FILTER_RULES: dict[str, Rule] = dict(date_from=parse_date, date_to=parse_date, month=parse_month, category=parse_category_name,
+                    tx_type=parse_type, tags=parse_tag_list)
+
+
 def build_filter(args: argparse.Namespace, service: LedgerService) -> TransactionFilter:
-    """옵션 문자열 → 검사된 TransactionFilter."""
-    date_from = parse_date(args.date_from) if args.date_from else None
-    date_to = parse_date(args.date_to) if args.date_to else None
+    """@validate_options 로 이미 검사된 옵션 값 → TransactionFilter (옵션끼리의 조합 규칙만 여기서 본다)."""
+    date_from, date_to = args.date_from, args.date_to
     if args.month:
         if date_from or date_to:
             raise UsageError("--month 와 --from/--to 는 함께 쓸 수 없습니다.", "한 달 전체면 --month, 원하는 기간이면 --from/--to 를 쓰세요.")
-        date_from, date_to = month_range(parse_month(args.month))
-    category = service.require_category(parse_category_name(args.category)) if args.category else None
+        date_from, date_to = month_range(args.month)
     return TransactionFilter(
         date_from=date_from,
         date_to=date_to,
-        category=category,
-        type=parse_type(args.tx_type) if args.tx_type else None,
+        category=service.require_category(args.category) if args.category else None,
+        type=args.tx_type,
         keyword=(getattr(args, "keyword", None) or "").strip() or None,
-        tags=parse_tags(",".join(getattr(args, "tags", None) or [])),
+        tags=getattr(args, "tags", None) or (),
     )
 
 
@@ -77,13 +81,13 @@ def describe(flt: TransactionFilter) -> str:
     return " / ".join(parts)
 
 
+@validate_options(limit=positive("--limit"), **FILTER_RULES)
 def run(args: argparse.Namespace) -> int:
-    limit = parse_positive_int(args.limit, "--limit") if args.limit else None
     ctx = AppContext.open(args.data_dir)
     flt = build_filter(args, ctx.service)
     if flt.is_empty():
         raise UsageError("검색 조건이 없습니다.", "조건 없이 전체를 보려면 list 를, 검색하려면 --from/--to/--month/--category/--type/-q/--tag 중 하나를 쓰세요.")
-    rows = ctx.service.search(flt, limit)
+    rows = ctx.service.search(flt, args.limit)
     print(f"검색 조건: {describe(flt)}")
     if not rows:
         print("조건에 맞는 거래가 없습니다.")

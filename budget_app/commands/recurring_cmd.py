@@ -8,6 +8,7 @@ from datetime import date
 from budget_app.commands import SubParsers, new_command, new_group, opt
 from budget_app.commands.add import ask_category
 from budget_app.context import AppContext
+from budget_app.decorators import validate_options
 from budget_app.formatting import table, transaction_detail
 from budget_app.models import TYPE_LABELS
 from budget_app.prompts import ask
@@ -76,8 +77,9 @@ def run_remove(args: argparse.Namespace) -> int:
     return 0
 
 
+@validate_options(month=parse_month)
 def run_apply(args: argparse.Namespace) -> int:
-    month = parse_month(args.month) if args.month else date.today().strftime("%Y-%m")
+    month = args.month or date.today().strftime("%Y-%m")
     ctx = AppContext.open(args.data_dir)
     report = RecurringStore(ctx.data_dir).apply(ctx.service, month, dry_run=args.dry_run)
     for tx in report.created:

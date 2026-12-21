@@ -5,7 +5,7 @@ from __future__ import annotations
 import argparse
 
 from budget_app.backup import create_backup, list_backups, restore_backup
-from budget_app.commands import SubParsers, new_command, opt
+from budget_app.commands import SubParsers, new_command
 from budget_app.context import AppContext
 from budget_app.formatting import table
 

@@ -124,6 +124,25 @@ class QueryCommandsTest(TempDataDirTest):
         self.assertIn("1건", out)
 
 
+class ValidationDecoratorAppliedTest(TempDataDirTest):
+    def test_every_command_with_options_validates_through_the_decorator(self):
+        from budget_app.commands import (budget_cmd, category_cmd, delete_cmd, io_cmd, list_cmd, recurring_cmd, search_cmd,
+                                         summary_cmd, update_cmd)
+        for func in (list_cmd.run, search_cmd.run, summary_cmd.run, budget_cmd.run_set, budget_cmd.run_show,
+                     budget_cmd.run_remove, category_cmd.run_add, category_cmd.run_remove, update_cmd.run,
+                     delete_cmd.run, io_cmd.run_export, recurring_cmd.run_apply):
+            with self.subTest(func=f"{func.__module__}.{func.__name__}"):
+                self.assertTrue(getattr(func, "validation_rules", None))
+
+    def test_bad_option_leaves_files_untouched(self):
+        self.cli("budget", "set", "--month", "2024-01", "--amount", "500000")
+        before = (self.data_dir / "budgets.jsonl").read_bytes()
+        code, _, err = self.cli("budget", "set", "--month", "2024-01", "--amount", "-1")
+        self.assertEqual(code, 1)
+        self.assertIn("0보다 커야", err)
+        self.assertEqual((self.data_dir / "budgets.jsonl").read_bytes(), before)
+
+
 class ProcessTest(TempDataDirTest):
     """진짜 `python -m budget_app` 프로세스로 실행했을 때의 종료 코드."""
 

@@ -4,7 +4,10 @@
 
     @handle_errors      ← 바깥: 예외 → "[오류] 원인 / [힌트] 해결" + 종료 코드
     @log_execution      ← 가운데: 명령·옵션·결과·걸린 시간을 data/app.log 에 한 줄 기록
-    def run(args): ...  ← 안쪽: 실제 명령 실행
+    def dispatch(args)  ← 안쪽: 명령 함수 호출
+
+    @validate_options(month=parse_month, amount=parse_amount)   ← 명령 함수마다: 옵션 문자열을 검사·변환
+    def run_set(args): ...                                       ← 이미 검사된 값만 받는다
 
 이 파일은 다른 budget_app 모듈을 import 하지 않는다(errors 제외). 그래서 어느 계층에서든 가져다 쓸 수 있다.
 """
@@ -106,6 +109,41 @@ def log_execution(func: Command) -> Command:
         return code
 
     return wrapper
+
+
+Rule = Callable[[Any], Any]
+
+
+def validate_options(**rules: Rule) -> Callable[[Command], Command]:
+    """명령 옵션 검증을 한 곳에서 처리한다.
+
+    rules 는 '옵션 이름(args 의 속성) → 검사 함수'. 명령 함수가 실행되기 '전에'
+    값이 있는(None 이 아닌) 옵션만 검사 함수에 넣어 바꿔 끼운다. 틀리면 검사 함수가 던진
+    ValidationError(원인 + 힌트)가 그대로 올라가 handle_errors 가 출력한다.
+
+        @validate_options(month=parse_month, top=positive("--top"))
+        def run(args):            # args.month 는 이미 '검사된 문자열', args.top 은 int
+            ...
+
+    효과
+      - 검증 규칙은 validators.py 에, '언제 검증하나' 는 이 데코레이터에만 있다
+      - 저장 파일을 열기 전에 검증이 끝나므로, 잘못된 입력으로 파일이 바뀌는 일이 없다
+      - 명령 함수 본문에는 parse_xxx 호출이 섞이지 않는다
+    """
+
+    def decorator(func: Command) -> Command:
+        @functools.wraps(func)
+        def wrapper(args: Any) -> int:
+            for name, check in rules.items():
+                value = getattr(args, name, None)
+                if value is not None:
+                    setattr(args, name, check(value))
+            return func(args)
+
+        wrapper.validation_rules = dict(rules)  # type: ignore[attr-defined]  # 테스트·도움말에서 규칙 목록 확인용
+        return wrapper
+
+    return decorator
 
 
 def timed(label: str) -> Callable[[Callable[P, R]], Callable[P, R]]:

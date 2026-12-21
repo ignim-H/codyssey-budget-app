@@ -7,6 +7,7 @@
 from __future__ import annotations
 
 import re
+from collections.abc import Callable
 from datetime import date, datetime
 
 from budget_app.errors import ValidationError
@@ -99,6 +100,16 @@ def parse_positive_int(text: str, name: str = "값") -> int:
     if not value.isdigit() or int(value) <= 0:
         raise ValidationError(f"{name}은(는) 1 이상의 정수여야 합니다: {value!r}", "예: 10")
     return int(value)
+
+
+def positive(option: str) -> Callable[[str], int]:
+    """parse_positive_int 에 옵션 이름을 붙여 둔 검사 함수 (@validate_options 용)."""
+    return lambda text: parse_positive_int(text, option)
+
+
+def parse_tag_list(values: list[str]) -> tuple[str, ...]:
+    """--tag 를 여러 번 쓴 경우 ['meal', 'friend'] → ('meal', 'friend')"""
+    return parse_tags(",".join(values))
 
 
 def parse_tx_id(text: str) -> str:

@@ -6,6 +6,7 @@ import argparse
 
 from budget_app.commands import SubParsers, new_command, new_group, opt
 from budget_app.context import AppContext
+from budget_app.decorators import validate_options
 from budget_app.formatting import table
 from budget_app.prompts import ask
 from budget_app.validators import parse_category_name
@@ -42,9 +43,10 @@ def register(sub: SubParsers) -> None:
     p.set_defaults(func=run_remove)
 
 
+@validate_options(name=parse_category_name)
 def run_add(args: argparse.Namespace) -> int:
     ctx = AppContext.open(args.data_dir)
-    name = parse_category_name(args.name) if args.name else ask("카테고리명: ", parse_category_name)
+    name = args.name or ask("카테고리명: ", parse_category_name)
     ctx.service.add_category(name)
     print(f"[저장 완료] category={name}")
     return 0
@@ -59,9 +61,9 @@ def run_list(args: argparse.Namespace) -> int:
     return 0
 
 
+@validate_options(name=parse_category_name, replace=parse_category_name)
 def run_remove(args: argparse.Namespace) -> int:
-    name = parse_category_name(args.name)
-    replace_with = parse_category_name(args.replace) if args.replace else None
+    name, replace_with = args.name, args.replace
     ctx = AppContext.open(args.data_dir)
     moved = ctx.service.remove_category(name, replace_with)
     if moved:

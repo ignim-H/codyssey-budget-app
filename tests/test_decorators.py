@@ -7,7 +7,7 @@ from pathlib import Path
 from types import SimpleNamespace
 from unittest import mock
 
-from budget_app.decorators import handle_errors, log_execution, retry, timed
+from budget_app.decorators import handle_errors, log_execution, retry, timed, validate_options
 from budget_app.errors import ExitCode, NotFoundError, ValidationError
 
 
@@ -60,6 +60,36 @@ class LogExecutionTest(unittest.TestCase):
         self.assertIn("list limit=5", lines[0])
         self.assertIn("| FAIL | 1 |", lines[1])
         self.assertIn("나쁜 값", lines[1])
+
+
+class ValidateOptionsTest(unittest.TestCase):
+    def setUp(self) -> None:
+        self.seen = None
+
+        def parse_int(text: str) -> int:
+            if not text.isdigit():
+                raise ValidationError(f"숫자가 아닙니다: {text}", "예: 10")
+            return int(text)
+
+        @validate_options(limit=parse_int, month=str.strip)
+        def command(args) -> int:
+            self.seen = (args.limit, args.month)
+            return 0
+
+        self.command = command
+
+    def test_converts_only_given_options_before_running(self):
+        self.assertEqual(self.command(SimpleNamespace(limit="5", month=None)), 0)
+        self.assertEqual(self.seen, (5, None))           # 값이 없는(None) 옵션은 건드리지 않음
+
+    def test_invalid_value_stops_before_command_body(self):
+        with self.assertRaises(ValidationError) as ctx:
+            self.command(SimpleNamespace(limit="many", month=" 2024-01 "))
+        self.assertIsNone(self.seen)                     # 명령 본문(파일 열기 등)은 실행되지 않음
+        self.assertEqual(ctx.exception.hint, "예: 10")
+
+    def test_rules_are_inspectable(self):
+        self.assertEqual(sorted(self.command.validation_rules), ["limit", "month"])
 
 
 class TimedRetryTest(unittest.TestCase):
