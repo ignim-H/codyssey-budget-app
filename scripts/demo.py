@@ -30,7 +30,8 @@ STEPS: list[tuple[str, list[str], list[str]]] = [
 
     ("## 2. 가져오기(import) 와 거래 추가(add)", [], []),
     ("예시 CSV 18건 가져오기", ["import", "--from", "samples/import_sample.csv"], []),
-    ("틀린 줄이 섞인 CSV → 올바른 줄만 저장, 틀린 줄은 줄 번호와 이유 표시", ["import", "--from", "samples/import_with_errors.csv"], []),
+    ("`--strict`: 틀린 줄이 하나라도 있으면 아무것도 저장하지 않음 (전부 아니면 전부)", ["import", "--from", "samples/import_with_errors.csv", "--strict"], []),
+    ("기본(부분 성공): 올바른 줄만 저장, 틀린 줄은 줄 번호와 이유 표시", ["import", "--from", "samples/import_with_errors.csv"], []),
     ("대화형 추가: 없는 날짜·잘못된 타입·없는 카테고리·음수 금액을 차례로 넣어 재입력 흐름 확인",
      ["add"], ["2026-13-40", "2026-12-21", "spend", "expense", "Cafe", "y", "-4800", "4,800", "아이스 아메리카노", "cafe, 아침 ,cafe"]),
 
