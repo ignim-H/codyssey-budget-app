@@ -90,6 +90,14 @@ def summary_lines(s: MonthlySummary) -> list[str]:
         lines.append(f"[경고] 예산을 {money(s.over_budget)} 초과했습니다! 지출 내역을 점검하세요.")
     elif s.budget_usage is not None and s.budget_usage >= 80:
         lines.append(f"[주의] 예산의 {s.budget_usage:.1f}%를 썼습니다. 남은 예산: {money(s.budget - s.expense)}")
+    if s.prev_month:
+        if s.expense_change is None:
+            lines.append(f"전월({s.prev_month}) 대비: 비교할 전월 기록이 없습니다.")
+        else:
+            sign = "+" if s.expense_change > 0 else ""
+            pct = f" ({sign}{s.expense_change_pct:.1f}%)" if s.expense_change_pct is not None else ""
+            trend = "늘었습니다" if s.expense_change > 0 else ("줄었습니다" if s.expense_change < 0 else "같습니다")
+            lines.append(f"전월({s.prev_month}) 대비 지출 {sign}{s.expense_change:,}원{pct} - 지난달보다 {trend}.")
     if s.top_expenses:
         lines.append("")
         lines.append(f"지출 TOP {len(s.top_expenses)}")

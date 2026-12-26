@@ -112,6 +112,8 @@ class QueryCommandsTest(TempDataDirTest):
         self.assertIn("[경고] 예산을 85,000원 초과", out)
         code, out, _ = self.cli("summary", "--month", "2023-12")
         self.assertIn("데이터 없음", out)
+        code, out, _ = self.cli("summary", "--month", "2024-02")
+        self.assertIn("전월(2024-01) 대비 지출 -185,000원 (-100.0%) - 지난달보다 줄었습니다.", out)
         code, out, _ = self.cli("budget", "show")
         self.assertIn("2024-01", out)
 

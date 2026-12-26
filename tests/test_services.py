@@ -60,6 +60,19 @@ class ServiceTest(TempDataDirTest):
         self.assertAlmostEqual(s.budget_usage or 0, 107.5)
         self.assertEqual(s.over_budget, 15_000)
 
+    def test_summary_compares_with_previous_month(self):
+        self.seed()                                   # 2024-01 지출 215,000원, 2024-02 지출 9,000원
+        feb = self.svc.summarize("2024-02")
+        self.assertEqual((feb.prev_month, feb.prev_expense, feb.expense_change), ("2024-01", 215_000, -206_000))
+        self.assertAlmostEqual(feb.expense_change_pct or 0, -95.81, places=2)
+        jan = self.svc.summarize("2024-01")          # 2023-12 에는 거래가 없음 → 비교하지 않음
+        self.assertEqual((jan.prev_month, jan.prev_expense, jan.expense_change), ("2023-12", None, None))
+
+    def test_previous_month_wraps_year(self):
+        from budget_app.services import previous_month
+        self.assertEqual(previous_month("2024-01"), "2023-12")
+        self.assertEqual(previous_month("2024-10"), "2024-09")
+
     def test_summary_empty_month(self):
         s = self.svc.summarize("2030-01")
         self.assertFalse(s.has_data)

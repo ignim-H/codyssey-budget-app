@@ -131,6 +131,8 @@ class MonthlySummary:
     count: int
     top_expenses: list[CategoryTotal] = field(default_factory=list)
     budget: int | None = None
+    prev_month: str | None = None      # 바로 앞 달 ("2024-01" 이면 "2023-12")
+    prev_expense: int | None = None    # 앞 달 총지출. 앞 달에 거래가 하나도 없으면 None
 
     @property
     def balance(self) -> int:
@@ -146,6 +148,20 @@ class MonthlySummary:
         if not self.budget:
             return None
         return self.expense / self.budget * 100
+
+    @property
+    def expense_change(self) -> int | None:
+        """앞 달 대비 지출 증감(원). 비교할 앞 달 기록이 없으면 None."""
+        if self.prev_expense is None:
+            return None
+        return self.expense - self.prev_expense
+
+    @property
+    def expense_change_pct(self) -> float | None:
+        """앞 달 대비 지출 증감률(%). 앞 달 지출이 0원이면 비율을 낼 수 없어 None."""
+        if not self.prev_expense:
+            return None
+        return (self.expense - self.prev_expense) / self.prev_expense * 100
 
     @property
     def over_budget(self) -> int:
