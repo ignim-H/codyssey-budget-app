@@ -62,6 +62,12 @@ def month_range(month: str) -> tuple[date, date]:
     return first, date.fromordinal(next_first.toordinal() - 1)
 
 
+def previous_month(month: str) -> str:
+    """'2024-01' → '2023-12'"""
+    year, mon = int(month[:4]), int(month[5:])
+    return f"{year - 1}-12" if mon == 1 else f"{year}-{mon - 1:02d}"
+
+
 def newest_first(items: Iterable[Transaction], limit: int | None = None) -> list[Transaction]:
     """최신순 정렬. limit 이 있으면 heapq.nlargest 로 '상위 limit 개만' 들고 있으면서 흐름을 끝까지 본다.
 
@@ -141,10 +147,18 @@ class LedgerService:
     # ------------------------------------------------------------------ 요약
     @timed("월별 요약")
     def summarize(self, month: str, top: int = 3) -> MonthlySummary:
-        """한 달 치를 '한 줄씩 더해 가며' 집계한다. 메모리에는 카테고리별 합계만 남는다."""
+        """한 달 치를 '한 줄씩 더해 가며' 집계한다. 메모리에는 카테고리별 합계만 남는다.
+        같은 흐름에서 바로 앞 달의 총지출도 함께 더해 전월 대비 증감을 계산한다 (파일은 여전히 한 번만 읽음)."""
+        prev = previous_month(month)
         income = expense = count = 0
+        prev_expense = prev_count = 0
         by_category: defaultdict[str, int] = defaultdict(int)
         for tx in self.transactions.stream():
+            if tx.month == prev:
+                prev_count += 1
+                if tx.type == "expense":
+                    prev_expense += tx.amount
+                continue
             if tx.month != month:
                 continue
             count += 1
@@ -157,7 +171,8 @@ class LedgerService:
         tops = [CategoryTotal(name, amount, amount / expense if expense else 0.0) for name, amount in ranked]
         budget = self.budgets.get(month)
         return MonthlySummary(month=month, income=income, expense=expense, count=count, top_expenses=tops,
-                              budget=budget.amount if budget else None)
+                              budget=budget.amount if budget else None,
+                              prev_month=prev, prev_expense=prev_expense if prev_count else None)
 
     # ------------------------------------------------------------------ 예산
     def set_budget(self, month: str, amount: int) -> Budget | None:

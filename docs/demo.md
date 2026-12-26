@@ -1,6 +1,6 @@
 # 실행 기록 (자동 생성)
 
-- 생성: 2026-12-21 15:06:33 · Python 3.12.10 · Windows 11
+- 생성: 2026-12-26 21:12:40 · Python 3.10.4 · Windows 10
 - 만든 방법: `python scripts/demo.py` 가 빈 폴더에서 아래 명령을 실제 프로세스로 차례로 실행하고, 화면 출력과 종료 코드를 그대로 옮겼다.
 - 대화형 입력은 파이프로 넣었고, 넣은 값이 보이도록 `BUDGET_ECHO_INPUT=1` 로 실행했다.
 
@@ -247,6 +247,7 @@ $ python -m budget_app summary --month 2026-12 --top 3
 잔액    : 481,000원
 예산    : 300,000원  (사용률 106.3%)
 [경고] 예산을 19,000원 초과했습니다! 지출 내역을 점검하세요.
+전월(2026-11) 대비 지출 +161,000원 (+101.9%) - 지난달보다 늘었습니다.
 
 지출 TOP 3
 1) shopping   129,000원   40.4%  ■■■■■■■■
@@ -264,6 +265,7 @@ $ python -m budget_app summary --month 2026-11
 총 지출 : 158,000원
 잔액    : 592,000원
 예산    : 200,000원  (사용률 79.0%)
+전월(2026-10) 대비: 비교할 전월 기록이 없습니다.
 
 지출 TOP 3
 1) transport  55,000원   34.8%  ■■■■■■■
@@ -282,6 +284,7 @@ $ python -m budget_app summary --month 2026-10
 총 지출 : 0원
 잔액    : 0원
 예산 미설정  (설정: budget set --month 2026-10 --amount <금액>)
+전월(2026-09) 대비: 비교할 전월 기록이 없습니다.
 → 종료 코드 0
 ```
 
@@ -289,8 +292,8 @@ $ python -m budget_app summary --month 2026-10
 $ python -m budget_app budget show
 월       예산(원)  수정 시각
 -------  --------  -------------------
-2026-11   200,000  2026-12-21T15:06:35
-2026-12   300,000  2026-12-21T15:06:35
+2026-11   200,000  2026-12-26T21:12:43
+2026-12   300,000  2026-12-26T21:12:43
 → 종료 코드 0
 ```
 
@@ -468,7 +471,7 @@ $ python -m budget_app import --from nope.csv
 ```text
 $ python -m budget_app report
 사용법: python -m budget_app [-h] [-V] <명령> ...
-[오류] 명령/옵션 사용법이 올바르지 않습니다: <명령> 에 쓸 수 없는 값입니다: 'report' (가능한 값: add, list, search, summary, budget, category, update, delete, import, export, backup, recurring)
+[오류] 명령/옵션 사용법이 올바르지 않습니다: <명령> 에 쓸 수 없는 값입니다: 'report' (가능한 값: 'add', 'list', 'search', 'summary', 'budget', 'category', 'update', 'delete', 'import', 'export', 'backup', 'recurring')
 [힌트] 'python -m budget_app --help' 로 사용 방법과 예시를 확인하세요.
 → 종료 코드 2
 ```
@@ -490,7 +493,7 @@ $ python -m budget_app add
 
 ```text
 $ python -m budget_app backup
-[백업 완료] data\backups\backup-20261221-150638 (파일 4개, 3,253 B)
+[백업 완료] data\backups\backup-20261226-211247 (파일 4개, 3,253 B)
 → 종료 코드 0
 ```
 
@@ -544,12 +547,13 @@ $ python -m budget_app recurring apply --month 2027-02
 
 ```text
 $ BUDGET_TIMING=1 python -m budget_app summary --month 2027-02
-[시간] 월별 요약: 0.5ms
+[시간] 월별 요약: 0.9ms
 [2027-02 월별 요약] 거래 2건
 총 수입 : 450,000원
 총 지출 : 350,000원
 잔액    : 100,000원
 예산 미설정  (설정: budget set --month 2027-02 --amount <금액>)
+전월(2027-01) 대비: 비교할 전월 기록이 없습니다.
 
 지출 TOP 1
 1) rent  350,000원  100.0%  ■■■■■■■■■■■■■■■■■■■■
@@ -560,7 +564,7 @@ $ BUDGET_TIMING=1 python -m budget_app summary --month 2027-02
 $ python -m budget_app backup --list
 백업 이름 (최신순)      파일     크기
 ----------------------  ----  -------
-backup-20261221-150638   4개  3,253 B
+backup-20261226-211247   4개  3,253 B
 → 종료 코드 0
 ```
 
@@ -587,15 +591,15 @@ $ head -n 3 data/transactions.jsonl   … (총 22줄)
 
 ```text
 $ head -n 3 data/categories.jsonl   … (총 9줄)
-{"name":"food","created_at":"2026-12-21T15:06:33"}
-{"name":"transport","created_at":"2026-12-21T15:06:33"}
-{"name":"rent","created_at":"2026-12-21T15:06:33"}
+{"name":"food","created_at":"2026-12-26T21:12:41"}
+{"name":"transport","created_at":"2026-12-26T21:12:41"}
+{"name":"rent","created_at":"2026-12-26T21:12:41"}
 ```
 
 ```text
 $ head -n 2 data/budgets.jsonl
-{"month":"2026-11","amount":200000,"updated_at":"2026-12-21T15:06:35"}
-{"month":"2026-12","amount":300000,"updated_at":"2026-12-21T15:06:35"}
+{"month":"2026-11","amount":200000,"updated_at":"2026-12-26T21:12:43"}
+{"month":"2026-12","amount":300000,"updated_at":"2026-12-26T21:12:43"}
 ```
 
 ```text
@@ -611,10 +615,10 @@ $ head -n 2 data/recurring.jsonl
 
 ```text
 $ tail -n 6 data/app.log   … (총 41줄)
-2026-12-21T15:06:38 | OK   | 0 | 0.006s | recurring action=add
-2026-12-21T15:06:38 | OK   | 0 | 0.005s | recurring action=add
-2026-12-21T15:06:38 | OK   | 0 | 0.005s | recurring action=apply month=2027-02
-2026-12-21T15:06:38 | OK   | 0 | 0.002s | recurring action=apply month=2027-02
-2026-12-21T15:06:39 | OK   | 0 | 0.002s | summary month=2027-02 top=3
-2026-12-21T15:06:39 | OK   | 0 | 0.002s | backup show_list=True
+2026-12-26T21:12:47 | OK   | 0 | 0.009s | recurring action=add
+2026-12-26T21:12:47 | OK   | 0 | 0.008s | recurring action=add
+2026-12-26T21:12:47 | OK   | 0 | 0.010s | recurring action=apply month=2027-02
+2026-12-26T21:12:48 | OK   | 0 | 0.003s | recurring action=apply month=2027-02
+2026-12-26T21:12:48 | OK   | 0 | 0.003s | summary month=2027-02 top=3
+2026-12-26T21:12:48 | OK   | 0 | 0.003s | backup show_list=True
 ```
